@@ -1,0 +1,43 @@
+reddit:
+  subreddits:
+    - smallbusiness
+    - entrepreneur
+    - SaaS
+    - Bookkeeping
+    - RealEstate
+    - freelance
+    - startups
+    - automation
+    - construction
+    - commercialrealestate
+  posts_per_subreddit: 25
+  sort: new
+  time_filter: day
+
+youtube:
+  enabled: false
+  channels: []
+  search_queries:
+    - "small business problems"
+    - "automation frustration"
+  max_results_per_query: 20
+
+analysis:
+  claude_model: claude-haiku-4-5-20251001
+  claude_batch_size: 50
+  min_keyword_score: 3
+  min_opportunity_score: 5
+
+scheduler:
+  reddit_interval_minutes: 30
+  analysis_interval_minutes: 15
+  claude_batch_cron: "0 8,20 * * *"  # 8am and 8pm
+
+database:
+  path: data/scrubber.db
+
+ollama:
+  enabled: false
+  model: "llama3.2:3b"
+  host: "127.0.0.1:11434"
+  timeout_seconds: 30
